@@ -1,15 +1,19 @@
 @import "tailwindcss";
 
-/* ── CSS Custom Properties ── */
+/* ── Light theme (default) ── */
 :root {
   /* Colors */
-  --color-bg: #0a0a0a;
-  --color-text: rgba(255, 255, 255, 0.9);
-  --color-text-secondary: rgba(255, 255, 255, 0.5);
-  --color-accent: #7c6bf5;
-  --color-accent-hover: #9585ff;
-  --color-border: rgba(255, 255, 255, 0.1);
-  --color-surface: rgba(255, 255, 255, 0.04);
+  --color-bg: #f7f7f4;
+  --color-text: #26251e;
+  --color-text-secondary: rgba(38, 37, 30, 0.55);
+  --color-accent: #26251e;
+  --color-accent-hover: #000000;
+  --color-border: rgba(38, 37, 30, 0.1);
+  --color-surface: rgba(38, 37, 30, 0.05);
+  --color-surface-hover: rgba(38, 37, 30, 0.08);
+  --color-header-bg: #f7f7f4;
+  --color-mobile-menu-bg: rgba(247, 247, 244, 0.97);
+  --selection-bg: rgba(38, 37, 30, 0.12);
 
   /* Spacing */
   --space-xs: 0.25rem;
@@ -34,6 +38,21 @@
     "Liberation Mono", monospace;
 }
 
+/* ── Dark theme ── */
+[data-theme="dark"] {
+  --color-bg: #14120b;
+  --color-text: #edecec;
+  --color-text-secondary: rgba(237, 236, 236, 0.55);
+  --color-accent: #edecec;
+  --color-accent-hover: #ffffff;
+  --color-border: rgba(237, 236, 236, 0.08);
+  --color-surface: rgba(237, 236, 236, 0.08);
+  --color-surface-hover: rgba(237, 236, 236, 0.12);
+  --color-header-bg: #14120b;
+  --color-mobile-menu-bg: rgba(20, 18, 11, 0.97);
+  --selection-bg: rgba(237, 236, 236, 0.2);
+}
+
 /* ── Global Resets & Base ── */
 *,
 *::before,
@@ -50,6 +69,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 body {
@@ -58,14 +78,11 @@ body {
 }
 
 a {
-  color: var(--color-accent);
+  color: inherit;
   text-decoration: none;
-}
-
-a:hover {
-  color: var(--color-accent-hover);
+  transition: color 0.15s ease;
 }
 
 ::selection {
-  background-color: rgba(124, 107, 245, 0.3);
+  background-color: var(--selection-bg);
 }

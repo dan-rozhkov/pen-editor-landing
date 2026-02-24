@@ -2,25 +2,64 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import FeatureSection from "../components/FeatureSection.astro";
 ---
 
 <Layout>
   <Header slot="header" />
 
-  <div class="flex min-h-dvh flex-col items-center justify-center px-6 pt-16">
-    <div class="mx-auto w-full max-w-7xl text-center">
-      <h1
-        class="mx-auto max-w-3xl text-5xl font-bold leading-tight tracking-tight md:text-6xl"
-      >
-        Pencil – <span class="text-[var(--color-accent)]">Dream</span> on canvas.
-        <br />
-        Land in code.
+  <section class="flex min-h-[65dvh] items-center px-6 pt-14">
+    <div class="mx-auto w-full max-w-7xl">
+      <h1 class="max-w-[52rem] text-[26px] font-normal leading-[1.25] tracking-[-0.013em] text-[var(--color-text)]">
+        Built to make you extraordinarily productive, Pencil is the best way to design with AI.
       </h1>
-      <p class="mx-auto mt-6 max-w-xl text-lg" style="color: var(--color-text-secondary);">
-        The canvas-first editor that turns your vision into production-ready code.
+      <p class="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-[var(--color-text-secondary)]">
+        The canvas-first editor that turns your vision into production-ready code. Design, iterate, and ship — all in one place.
       </p>
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a
+          href="#downloads"
+          class="no-underline inline-flex items-center justify-center gap-2 rounded-full bg-[var(--color-text)] px-5 py-2.5 text-sm font-medium text-[var(--color-bg)] transition-opacity duration-150 hover:opacity-88 sm:justify-start"
+        >
+          Try now
+        </a>
+        <a
+          href="#prompt-gallery"
+          class="no-underline inline-flex items-center justify-center gap-2 rounded-full bg-[var(--color-surface)] px-5 py-2.5 text-sm font-medium text-[var(--color-text-secondary)] transition-all duration-150 hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)] sm:justify-start"
+        >
+          Explore Prompt Gallery
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <FeatureSection
+    eyebrow="AI-powered canvas"
+    heading="Describe it.<br />See it built."
+    description="Type a prompt and watch Pencil generate a complete, production-ready design — layers, components, variables and all. Iterate with natural language until it's exactly right."
+    ctaText="Explore Prompt Gallery"
+    ctaHref="#prompt-gallery"
+  />
+
+  <section class="py-20 text-center px-6 md:py-32">
+    <h2 class="text-[48px] font-normal leading-[1.15] tracking-[-0.025em] text-[var(--color-text)] md:text-[72px] md:leading-[1.1] md:tracking-[-0.03em]">
+      Try Pencil now.
+    </h2>
+    <div class="mt-8">
+      <a
+        href="#downloads"
+        class="no-underline inline-flex items-center gap-2 rounded-full bg-[var(--color-text)] px-[1.35rem] py-[0.78rem] text-base font-normal text-[var(--color-bg)] transition-opacity duration-150 hover:opacity-88"
+      >
+        Try now
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+  </section>
 
   <Footer slot="footer" />
 </Layout>
