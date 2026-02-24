@@ -1,0 +1,87 @@
+---
+const productLinks = [
+  { label: "Prompt Gallery", href: "#prompt-gallery" },
+  { label: "Add to Cursor", href: "#cursor" },
+  { label: "Add to VSCode", href: "#vscode" },
+  { label: "Pencil on OPENVSX", href: "#openvsx" },
+];
+
+const legalLinks = [
+  { label: "Privacy Policy", href: "#privacy" },
+  { label: "Terms of Use", href: "#terms" },
+  { label: "EULA", href: "#eula" },
+];
+---
+
+<footer
+  class="border-t"
+  style={`border-color: var(--color-border);`}
+>
+  <div class="mx-auto max-w-7xl px-6 py-12 md:py-16">
+    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Brand column -->
+      <div class="sm:col-span-2 lg:col-span-2">
+        <a href="/" class="flex items-center gap-2 text-lg font-semibold no-underline" style="color: var(--color-text);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Z" fill="var(--color-accent)" />
+            <path d="M20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83Z" fill="var(--color-accent)" opacity="0.6" />
+          </svg>
+          Pencil
+        </a>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed" style="color: var(--color-text-secondary);">
+          The canvas-first editor that turns your vision into production-ready code.
+        </p>
+      </div>
+
+      <!-- Product column -->
+      <div>
+        <h3 class="mb-4 text-sm font-semibold" style="color: var(--color-text);">Product</h3>
+        <ul class="flex flex-col gap-3">
+          {productLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-sm no-underline transition-colors duration-200"
+                style="color: var(--color-text-secondary);"
+                onmouseover="this.style.color='var(--color-text)'"
+                onmouseout="this.style.color='var(--color-text-secondary)'"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Legal column -->
+      <div>
+        <h3 class="mb-4 text-sm font-semibold" style="color: var(--color-text);">Legal</h3>
+        <ul class="flex flex-col gap-3">
+          {legalLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-sm no-underline transition-colors duration-200"
+                style="color: var(--color-text-secondary);"
+                onmouseover="this.style.color='var(--color-text)'"
+                onmouseout="this.style.color='var(--color-text-secondary)'"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div
+      class="mt-12 flex flex-col items-center justify-between gap-4 border-t pt-8 sm:flex-row"
+      style={`border-color: var(--color-border);`}
+    >
+      <p class="text-sm" style="color: var(--color-text-secondary);">
+        &copy; 2026 High agency, inc.
+      </p>
+    </div>
+  </div>
+</footer>

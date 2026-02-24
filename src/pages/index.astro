@@ -1,18 +1,26 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
 ---
 
 <Layout>
-  <main class="flex min-h-dvh flex-col items-center justify-center px-6">
-    <h1
-      class="max-w-3xl text-center text-5xl font-bold leading-tight tracking-tight md:text-6xl"
-    >
-      Pencil – <span class="text-[var(--color-accent)]">Dream</span> on canvas.
-      <br />
-      Land in code.
-    </h1>
-    <p class="mt-6 max-w-xl text-center text-lg" style="color: var(--color-text-secondary);">
-      The canvas-first editor that turns your vision into production-ready code.
-    </p>
-  </main>
+  <Header slot="header" />
+
+  <div class="flex min-h-dvh flex-col items-center justify-center px-6 pt-16">
+    <div class="mx-auto w-full max-w-7xl text-center">
+      <h1
+        class="mx-auto max-w-3xl text-5xl font-bold leading-tight tracking-tight md:text-6xl"
+      >
+        Pencil – <span class="text-[var(--color-accent)]">Dream</span> on canvas.
+        <br />
+        Land in code.
+      </h1>
+      <p class="mx-auto mt-6 max-w-xl text-lg" style="color: var(--color-text-secondary);">
+        The canvas-first editor that turns your vision into production-ready code.
+      </p>
+    </div>
+  </div>
+
+  <Footer slot="footer" />
 </Layout>

@@ -1,0 +1,137 @@
+---
+const navLinks = [
+  { label: "Downloads", href: "#downloads" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "Prompt Gallery", href: "#prompt-gallery" },
+  { label: "Docs", href: "#docs" },
+];
+---
+
+<header
+  class="fixed top-0 right-0 left-0 z-50 border-b"
+  style={`
+    background-color: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-color: var(--color-border);
+  `}
+>
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2 text-lg font-semibold no-underline" style="color: var(--color-text);">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Z" fill="var(--color-accent)" />
+        <path d="M20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83Z" fill="var(--color-accent)" opacity="0.6" />
+      </svg>
+      Pencil
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Main navigation">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="text-sm font-medium transition-colors duration-200 no-underline"
+          style="color: var(--color-text-secondary);"
+          onmouseover="this.style.color='var(--color-text)'"
+          onmouseout="this.style.color='var(--color-text-secondary)'"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Desktop CTA -->
+    <div class="hidden md:block">
+      <a
+        href="#downloads"
+        class="inline-flex items-center rounded-lg px-4 py-2 text-sm font-medium text-white no-underline transition-colors duration-200"
+        style={`background-color: var(--color-accent); border-radius: var(--radius-lg);`}
+        onmouseover="this.style.backgroundColor='var(--color-accent-hover)'"
+        onmouseout="this.style.backgroundColor='var(--color-accent)'"
+      >
+        Download Pencil
+      </a>
+    </div>
+
+    <!-- Mobile Burger -->
+    <button
+      id="mobile-menu-toggle"
+      class="flex h-10 w-10 items-center justify-center rounded-lg md:hidden"
+      style="color: var(--color-text-secondary); background: transparent; border: none; cursor: pointer;"
+      aria-label="Toggle menu"
+      aria-expanded="false"
+      type="button"
+    >
+      <svg id="burger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+      <svg id="close-icon" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div
+    id="mobile-menu"
+    class="hidden border-t md:hidden"
+    style={`border-color: var(--color-border); background-color: rgba(10, 10, 10, 0.95);`}
+  >
+    <nav class="flex flex-col gap-1 px-6 py-4" aria-label="Mobile navigation">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="mobile-nav-link rounded-lg px-4 py-3 text-sm font-medium no-underline transition-colors duration-200"
+          style="color: var(--color-text-secondary);"
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="#downloads"
+        class="mt-2 inline-flex items-center justify-center rounded-lg px-4 py-3 text-sm font-medium text-white no-underline transition-colors duration-200"
+        style={`background-color: var(--color-accent); border-radius: var(--radius-lg);`}
+      >
+        Download Pencil
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById("mobile-menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  const burgerIcon = document.getElementById("burger-icon");
+  const closeIcon = document.getElementById("close-icon");
+
+  if (toggle && menu && burgerIcon && closeIcon) {
+    toggle.addEventListener("click", () => {
+      const isOpen = !menu.classList.contains("hidden");
+      menu.classList.toggle("hidden");
+      burgerIcon.classList.toggle("hidden");
+      closeIcon.classList.toggle("hidden");
+      toggle.setAttribute("aria-expanded", String(!isOpen));
+    });
+
+    // Close menu when clicking a link
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menu.classList.add("hidden");
+        burgerIcon.classList.remove("hidden");
+        closeIcon.classList.add("hidden");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+</script>
+
+<style>
+  .mobile-nav-link:hover {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+</style>
